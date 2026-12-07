@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rachael's Dogs · Dog Walking, Sitting &amp; Grooming in Dublin</title>
+  <meta name="description" content="Professional dog walking, dog sitting and grooming in Dublin by Rachael's trusted team, with photo updates after every visit." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0b0c'/%3E%3Cg fill='%23ff4d4d'%3E%3Cellipse cx='7' cy='10' rx='1.6' ry='2'/%3E%3Cellipse cx='10.2' cy='7' rx='1.6' ry='2.1'/%3E%3Cellipse cx='13.8' cy='7' rx='1.6' ry='2.1'/%3E%3Cellipse cx='17' cy='10' rx='1.6' ry='2'/%3E%3Cpath d='M12 11.5c-2 0-4.5 2.7-4.5 4.8 0 1.4 1 2.1 2.2 2.1.9 0 1.5-.5 2.3-.5s1.4.5 2.3.5c1.2 0 2.2-.7 2.2-2.1 0-2.1-2.5-4.8-4.5-4.8z'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* ================= Design tokens ================= */
+    :root {
+      --bg: #0b0b0c;
+      --bg-2: #111113;
+      --bg-3: #17171a;
+      --card: rgba(255, 255, 255, 0.035);
+      --card-hover: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --text: #f5f2ee;
+      --muted: #a39e98;
+      --red: #ff4d4d;
+      --red-2: #e93636;
+      --red-soft: rgba(255, 77, 77, 0.12);
+      --red-glow: rgba(255, 77, 77, 0.35);
+      --error: #ff7b7b;
+      --serif: "Fraunces", Georgia, serif;
+      --radius: 24px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+      /* names kept for compatibility with older rules */
+      --primary-color: var(--red);
+      --secondary-color: var(--red-2);
+      --error-color: var(--error);
+    }
+
+    /* ================= Base ================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    input, select, textarea, button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+    ::selection { background: var(--red); color: #fff; }
+    .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; margin: 0; }
+    h1 em, h2 em { font-style: italic; color: var(--red); font-weight: 400; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--red); }
+    .section { padding: 120px 0; position: relative; }
+    .section-head { max-width: 640px; margin-bottom: 56px; }
+    .section-head h2 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
+    .section-head p { color: var(--muted); font-size: 1.08rem; margin: 18px 0 0; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head.center .eyebrow::after { content: ""; width: 28px; height: 1px; background: var(--red); }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 28px; border-radius: 999px; border: 1px solid transparent;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; text-decoration: none; cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .btn i { font-size: 0.85em; transition: transform 0.25s var(--ease); }
+    .btn:hover i.fa-arrow-right { transform: translateX(3px); }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 10px 30px -8px var(--red-glow); }
+    .btn-primary:hover { background: var(--red-2); transform: translateY(-2px); box-shadow: 0 16px 36px -10px var(--red-glow); }
+    .btn-glass { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #fff; backdrop-filter: blur(10px); }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
+    .btn-outline { border-color: var(--line-2); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--red); color: #fff; background: var(--red-soft); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 10px 18px; font-size: 0.85rem; }
+
+    /* ================= Header ================= */
+    #header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      transition: background-color 0.35s, backdrop-filter 0.35s, border-color 0.35s, padding 0.35s;
+      border-bottom: 1px solid transparent;
+    }
+    #header.scrolled { background: rgba(11, 11, 12, 0.78); backdrop-filter: blur(16px) saturate(1.4); border-bottom-color: var(--line); }
+    #header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; transition: height 0.35s; }
+    #header.scrolled .wrap { height: 70px; }
+    .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; letter-spacing: -0.01em; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--red); color: #fff; font-size: 1rem; box-shadow: 0 8px 20px -6px var(--red-glow); }
+    #nav { display: flex; align-items: center; gap: 6px; }
+    #nav a:not(.btn) {
+      position: relative; padding: 8px 14px; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      color: rgba(245, 242, 238, 0.75); transition: color 0.2s;
+    }
+    #nav a:not(.btn)::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 1px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+    #nav a:not(.btn):hover, #nav a.active { color: #fff; }
+    #nav a:not(.btn):hover::after, #nav a.active::after { transform: scaleX(1); }
+    #nav .btn { margin-left: 10px; }
+    .mobile-menu { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.05); cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+    .mobile-menu span { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform 0.3s, opacity 0.3s; }
+    .mobile-menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .mobile-menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ================= Hero ================= */
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 140px 0 96px; overflow: hidden; isolation: isolate; }
+    .video-container { position: absolute; inset: 0; z-index: -2; background: #1a1a1a url("dog-walk-poster.jpg") center / cover; }
+    #heroVideo { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(11, 11, 12, 0.55) 0%, rgba(11, 11, 12, 0.15) 35%, rgba(11, 11, 12, 0.75) 78%, var(--bg) 100%),
+        linear-gradient(90deg, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 65%);
+    }
+    .video-loading { position: absolute; left: 24px; bottom: 24px; font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    .video-loading p { margin: 0; }
+    .loading { width: 16px; height: 16px; border: 2px solid var(--muted); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-content { max-width: 720px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; margin-bottom: 28px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px); font-size: 0.82rem; font-weight: 600;
+    }
+    .pill .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--red); font-size: 0.65rem; }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6.4rem); line-height: 0.98; letter-spacing: -0.035em; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3); }
+    .hero p.lead { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: rgba(245, 242, 238, 0.82); max-width: 540px; margin: 26px 0 36px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 14px 32px; list-style: none; padding: 0; margin: 48px 0 0; font-size: 0.9rem; font-weight: 600; color: rgba(245, 242, 238, 0.85); }
+    .trust li { display: inline-flex; align-items: center; gap: 10px; }
+    .trust i { color: var(--red); }
+    .scroll-cue { position: absolute; right: 40px; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; text-decoration: none; }
+    .scroll-cue::after { content: ""; width: 1px; height: 56px; background: linear-gradient(var(--red), transparent); animation: cue 2.2s var(--ease) infinite; }
+    @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* ================= Services ================= */
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-item {
+      position: relative; padding: 40px 34px 34px; border-radius: var(--radius); overflow: hidden;
+      background: var(--card); border: 1px solid var(--line);
+      transition: transform 0.4s var(--ease), border-color 0.4s, background-color 0.4s;
+    }
+    .service-item::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 77, 77, 0.12), transparent 60%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+    .service-item:hover { transform: translateY(-6px); border-color: rgba(255, 77, 77, 0.35); background: var(--card-hover); }
+    .service-item:hover::before { opacity: 1; }
+    .service-item .num { position: absolute; top: 26px; right: 30px; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--muted); }
+    .service-item .icon { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 28px; background: var(--red-soft); color: var(--red); font-size: 1.4rem; border: 1px solid rgba(255, 77, 77, 0.25); }
+    .service-item h3 { font-size: 1.75rem; margin-bottom: 12px; }
+    .service-item p { color: var(--muted); margin: 0 0 26px; }
+    .service-item .more { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--text); }
+    .service-item .more span { color: var(--red); }
+    .service-item .more i { font-size: 0.8em; color: var(--red); transition: transform 0.25s var(--ease); }
+    .service-item .more:hover i { transform: translateX(4px); }
+
+    /* ================= How it works ================= */
+    .how { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .steps li { position: relative; padding: 0 36px 0 0; }
+    .steps li + li { padding-left: 36px; border-left: 1px solid var(--line); }
+    .steps li::before { counter-increment: step; content: "0" counter(step); display: block; font-family: var(--serif); font-style: italic; font-size: 3.4rem; line-height: 1; color: var(--red); margin-bottom: 22px; }
+    .steps h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .steps p { color: var(--muted); margin: 0; }
+
+    /* ================= Pricing ================= */
+    .pricing-table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .pricing-card {
+      position: relative; display: flex; flex-direction: column; padding: 40px 34px 34px; border-radius: var(--radius);
+      background: var(--card); border: 1px solid var(--line); transition: transform 0.4s var(--ease), border-color 0.4s;
+    }
+    .pricing-card:hover { transform: translateY(-6px); border-color: var(--line-2); }
+    .pricing-card.featured {
+      background: linear-gradient(180deg, rgba(255, 77, 77, 0.14), rgba(255, 77, 77, 0.03) 60%), var(--bg-3);
+      border-color: rgba(255, 77, 77, 0.45); box-shadow: 0 30px 70px -30px var(--red-glow);
+    }
+    .ribbon { position: absolute; top: -13px; left: 34px; padding: 5px 14px; border-radius: 999px; background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .pricing-card .service-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: var(--red); margin-bottom: 22px; }
+    .pricing-card h3 { font-size: 1.6rem; }
+    .price-main { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 26px; font-family: var(--serif); font-size: 3.6rem; line-height: 1; letter-spacing: -0.03em; }
+    .price-main small { font-family: "Manrope", sans-serif; font-size: 0.9rem; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+    .pricing-options { list-style: none; padding: 0; margin: 0 0 26px; border-top: 1px solid var(--line); }
+    .pricing-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.94rem; }
+    .pricing-row .duration { color: rgba(245, 242, 238, 0.85); }
+    .price-small { font-weight: 700; white-space: nowrap; }
+    .popular-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--red-soft); color: #ff8a8a; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: middle; }
+    .value-highlight { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 26px; font-size: 0.9rem; color: var(--muted); }
+    .value-highlight i { color: var(--red); margin-top: 4px; }
+    .pricing-card .cta-button { margin-top: auto; }
+    .pricing-note { text-align: center; margin: 36px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .pricing-note button { background: none; border: 0; color: var(--text); font-weight: 700; cursor: pointer; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; padding: 0; }
+
+    /* ================= Reviews ================= */
+    .reviews { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sample-note { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); font-size: 0.8rem; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review { position: relative; margin: 0; padding: 36px 32px 32px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .review::before { content: "\201C"; position: absolute; top: 4px; right: 26px; font-family: var(--serif); font-size: 6rem; line-height: 1; color: rgba(255, 77, 77, 0.25); }
+    .stars { color: #ffb648; font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 18px; }
+    .review blockquote { margin: 0 0 28px; font-family: var(--serif); font-size: 1.22rem; line-height: 1.5; font-weight: 400; }
+    .review figcaption { margin-top: auto; display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 0.95rem; }
+    .review figcaption div span { display: block; font-weight: 500; font-size: 0.82rem; color: var(--muted); }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--red), #8f1f1f); font-family: var(--serif); font-size: 1.1rem; }
+
+    /* ================= Gallery ================= */
+    .gallery-section { padding-bottom: 120px; overflow: hidden; }
+    .gallery-viewport { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .gallery-track { display: flex; gap: 20px; width: max-content; animation: scroll-left 50s linear infinite; padding: 10px 0; }
+    .gallery-viewport:hover .gallery-track { animation-play-state: paused; }
+    .gallery-track img { height: 360px; width: 270px; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); filter: saturate(0.92); transition: transform 0.5s var(--ease), filter 0.5s; }
+    .gallery-track img:hover { transform: translateY(-8px) scale(1.02); filter: saturate(1.1); }
+    .gallery-track img:nth-child(even) { margin-top: 36px; }
+    @keyframes scroll-left { to { transform: translateX(calc(-50% - 10px)); } }
+
+    /* ================= Contact ================= */
+    .contact-panel {
+      position: relative; overflow: hidden; border-radius: 36px; padding: 80px 64px; isolation: isolate;
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: end;
+      border: 1px solid var(--line);
+    }
+    .contact-panel::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("dog2.jpeg") center 40% / cover; }
+    .contact-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(11, 11, 12, 0.94) 0%, rgba(11, 11, 12, 0.82) 50%, rgba(11, 11, 12, 0.55) 100%); }
+    .contact-panel h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+    .contact-panel p { color: rgba(245, 242, 238, 0.8); font-size: 1.08rem; margin: 20px 0 34px; max-width: 460px; }
+    .contact-info { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .contact-info li a, .contact-info li span {
+      display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; text-decoration: none; font-weight: 600;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); backdrop-filter: blur(10px); transition: border-color 0.25s, background-color 0.25s;
+    }
+    .contact-info li a:hover { border-color: rgba(255, 77, 77, 0.45); background: rgba(255, 255, 255, 0.1); }
+    .contact-info i { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--red-soft); color: var(--red); }
+
+    /* ================= Footer ================= */
+    footer { padding: 64px 0 40px; margin-top: 120px; border-top: 1px solid var(--line); background: var(--bg-2); }
+    .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+    .foot-top p { color: var(--muted); max-width: 320px; margin: 14px 0 0; font-size: 0.92rem; }
+    .foot-links { display: flex; gap: 8px 28px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+    .foot-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.92rem; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--text); }
+    .foot-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; color: var(--muted); font-size: 0.85rem; }
+    .foot-bottom a { color: var(--text); font-weight: 600; }
+
+    /* ================= Booking modal ================= */
+    .modal-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5, 5, 6, 0.72); backdrop-filter: blur(8px); }
+    .modal-overlay.active { display: flex; animation: fade 0.3s ease; }
+    @keyframes fade { from { opacity: 0; } }
+    .modal {
+      position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 40px;
+      border-radius: 28px; background: linear-gradient(180deg, #1a1a1d, #121214); border: 1px solid var(--line-2);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6); animation: rise 0.4s var(--ease);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+    .modal .eyebrow { margin-bottom: 10px; }
+    .modal h3 { font-size: 2rem; margin-bottom: 26px; }
+    .close-btn { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.05); color: var(--text); font-size: 1.3rem; line-height: 1; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, transform 0.2s; }
+    .close-btn:hover { background: var(--red); border-color: var(--red); transform: rotate(90deg); }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; padding: 14px 16px; margin-bottom: 14px; border-radius: 14px; font-size: 0.98rem;
+      border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--text); transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+    .modal select option { background: #1a1a1d; color: var(--text); }
+    .modal input::placeholder, .modal textarea::placeholder { color: rgba(245, 242, 238, 0.45); }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { outline: none; border-color: var(--red); background: rgba(255, 255, 255, 0.06); box-shadow: 0 0 0 4px var(--red-soft); }
+    .modal input[type="datetime-local"] { color-scheme: dark; }
+    .modal input[type="checkbox"] { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--red); }
+    .modal .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .check-label { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
+    .error-message { display: none; margin: -8px 0 12px; color: var(--error); font-size: 0.84rem; font-weight: 600; }
+    .price-estimate { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; margin: 4px 0 12px; border-radius: 16px; background: var(--red-soft); border: 1px solid rgba(255, 77, 77, 0.3); color: var(--muted); font-weight: 600; }
+    .price-estimate strong { font-family: var(--serif); font-size: 1.8rem; font-weight: 500; color: var(--text); }
+    .form-note { margin: 0 0 18px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    .modal button[type="submit"], .modal .modal-btn {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 24px;
+      border: 0; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 0.98rem; text-decoration: none; cursor: pointer;
+      box-shadow: 0 10px 30px -8px var(--red-glow); transition: transform 0.25s var(--ease), background-color 0.25s;
+    }
+    .modal button[type="submit"]:hover, .modal .modal-btn:hover { background: var(--red-2); transform: translateY(-2px); }
+    .modal .modal-btn.secondary { background: transparent; border: 1px solid var(--line-2); box-shadow: none; }
+    .modal .modal-btn.secondary:hover { background: rgba(255, 255, 255, 0.06); }
+    .booking-confirm .lead { color: var(--muted); margin: -10px 0 22px; }
+    .booking-summary { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0 0 24px; padding: 20px 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); font-size: 0.95rem; }
+    .booking-summary dt { color: var(--muted); }
+    .booking-summary dd { margin: 0; font-weight: 600; word-break: break-word; }
+    .booking-confirm .actions { display: grid; gap: 10px; }
+
+    /* ================= Chat ================= */
+    .chat-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 900; display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 20px 10px 10px; border-radius: 999px; border: 1px solid var(--line-2); cursor: pointer;
+      background: rgba(23, 23, 26, 0.85); backdrop-filter: blur(12px); color: var(--text); font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); transition: transform 0.25s var(--ease), opacity 0.25s;
+    }
+    .chat-fab:hover { transform: translateY(-3px); }
+    .chat-fab .dot { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--red); position: relative; }
+    .chat-fab .dot::after { content: ""; position: absolute; top: 1px; right: 1px; width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; border: 2px solid #17171a; }
+    .chat-fab.hide { opacity: 0; pointer-events: none; transform: translateY(10px); }
+    .chatbot {
+      position: fixed; right: 24px; bottom: 24px; z-index: 1000; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 48px));
+      display: none; flex-direction: column; overflow: hidden; border-radius: 26px;
+      background: #141416; border: 1px solid var(--line-2); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    }
+    .chatbot.active { display: flex; animation: rise 0.35s var(--ease); }
+    .chatbot-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 18px 18px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 77, 77, 0.12), transparent); }
+    .chatbot-header h4 { margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 500; font-size: 1.25rem; }
+    .chatbot-header h4 small { display: block; font-family: "Manrope", sans-serif; font-size: 0.75rem; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+    .bot-av { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--red); font-size: 0.95rem; color: #fff; }
+    .chatbot .close-btn { position: static; width: 36px; height: 36px; font-size: 1.1rem; }
+    .chatbot .messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .message { max-width: 86%; padding: 11px 15px; border-radius: 18px; font-size: 0.92rem; line-height: 1.5; word-break: break-word; animation: rise 0.25s var(--ease); }
+    .message strong { display: none; }
+    .message.bot { align-self: flex-start; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+    .message.user { align-self: flex-end; background: var(--red); color: #fff; border-bottom-right-radius: 6px; }
+    .message .chat-action { display: inline-block; margin-top: 10px; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .typing-indicator { display: none; gap: 4px; align-self: flex-start; margin: 0 18px 10px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); width: fit-content; }
+    .typing-indicator span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite both; }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.15s; } .typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+    .chat-quick { display: flex; gap: 6px; padding: 12px 16px 0; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
+    .chat-quick button { flex-shrink: 0; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+    .chat-quick button:hover { border-color: var(--red); color: #ff8a8a; }
+    .chat-input-container { padding: 12px 16px 16px; }
+    #chatInput { width: 100%; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); font-size: 0.92rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    #chatInput:focus { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+    #chatInput:focus-visible, .modal input:focus-visible, .modal select:focus-visible, .modal textarea:focus-visible { outline: none; }
+
+    /* ================= Success toast ================= */
+    .success-animation {
+      position: fixed; left: 50%; bottom: 32px; z-index: 2000; transform: translateX(-50%); display: none; align-items: center; gap: 12px;
+      max-width: calc(100vw - 32px); padding: 14px 22px; border-radius: 999px; background: #17171a; border: 1px solid rgba(61, 220, 132, 0.4);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); font-weight: 600; animation: rise 0.35s var(--ease);
+    }
+    .success-animation i { color: #3ddc84; font-size: 1.15rem; }
+
+    /* ================= Scroll reveal ================= */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1000px) {
+      .service-grid, .pricing-table, .reviews-grid { grid-template-columns: 1fr; max-width: 560px; }
+      .steps { grid-template-columns: 1fr; gap: 36px; }
+      .steps li, .steps li + li { padding: 0; border: 0; }
+      .contact-panel { grid-template-columns: 1fr; padding: 56px 32px; align-items: start; }
+      .scroll-cue { display: none; }
+    }
+    @media (max-width: 860px) {
+      .mobile-menu { display: flex; }
+      #nav {
+        position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; flex-direction: column; align-items: stretch; gap: 2px;
+        padding: 14px; border-radius: 22px; background: rgba(17, 17, 19, 0.97); border: 1px solid var(--line-2); backdrop-filter: blur(16px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); display: none;
+      }
+      #nav.active { display: flex; animation: rise 0.3s var(--ease); }
+      #nav a:not(.btn) { padding: 14px 16px; font-size: 1rem; }
+      #nav a:not(.btn)::after { display: none; }
+      #nav .btn { margin: 10px 0 0; }
+      #header { background: rgba(11, 11, 12, 0.6); backdrop-filter: blur(14px); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 32px); }
+      .section { padding: 88px 0; }
+      .hero { padding: 120px 0 64px; }
+      .hero-cta .btn { flex: 1 1 100%; }
+      .trust { gap: 12px 22px; margin-top: 36px; }
+      .modal { padding: 32px 22px 26px; }
+      .modal .row2 { grid-template-columns: 1fr; }
+      .gallery-track img { height: 260px; width: 196px; }
+      .gallery-track img:nth-child(even) { margin-top: 24px; }
+      .chat-fab .label { display: none; }
+      .chat-fab { padding: 10px; right: 16px; bottom: 16px; }
+      .chatbot { right: 16px; bottom: 16px; }
+      footer { margin-top: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= Header ================= -->
+  <header id="header">
+    <div class="wrap">
+      <a class="logo" href="#home" aria-label="Rachael's Dogs, home">
+        <span class="logo-mark"><i class="fas fa-paw" aria-hidden="true"></i></span>
+        Rachael's Dogs
+      </a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <button class="btn btn-primary btn-sm" type="button" data-book>Book now</button>
+      </nav>
+      <button class="mobile-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="home">
+      <div class="video-container">
+        <video autoplay muted loop playsinline id="heroVideo" aria-hidden="true" poster="dog-walk-poster.jpg">
+          <source src="dog-walk.mp4" type="video/mp4">
+        </video>
+        <div class="video-loading" id="videoLoading"><div class="loading"></div><p>Loading video…</p></div>
+      </div>
+
+      <div class="wrap">
+        <div class="hero-content">
+          <span class="pill reveal"><span class="dot"><i class="fas fa-paw" aria-hidden="true"></i></span>Dog walking, sitting &amp; grooming in Dublin</span>
+          <h1 class="reveal">Pamper your <em>pooch.</em></h1>
+          <p class="lead reveal">Professional dog walking and minding from Rachael's trusted team, with photo updates after every visit so you always know your dog is happy.</p>
+          <div class="hero-cta reveal">
+            <button class="btn btn-primary" id="bookServiceBtn" type="button">Book a Service <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            <button class="btn btn-glass" id="chatRuffBotBtn" type="button"><i class="fas fa-comment-dots" aria-hidden="true"></i> Chat with RuffBot</button>
+          </div>
+          <ul class="trust reveal">
+            <li><i class="fas fa-camera" aria-hidden="true"></i>Photo updates</li>
+            <li><i class="fas fa-location-dot" aria-hidden="true"></i>GPS-tracked walks</li>
+            <li><i class="fas fa-calendar-check" aria-hidden="true"></i>7 days a week</li>
+          </ul>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#services" aria-label="Scroll to services">Scroll</a>
+    </section>
+
+    <!-- ================= Services ================= -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">What we do</p>
+          <h2 id="services-title">Care that feels like <em>family.</em></h2>
+          <p>Everything your dog needs while you're busy, away, or just want them looking their best.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-item reveal">
+            <span class="num">01</span>
+            <span class="icon"><i class="fas fa-dog" aria-hidden="true"></i></span>
+            <h3>Dog Walking</h3>
+            <p>Energetic walks tailored to your dog's needs, keeping them happy and healthy, with GPS tracking and photo updates.</p>
+            <button class="more" type="button" data-book="Dog Walking">From <span>€15</span> · Book <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+          <article class="service-item reveal">
+            <span class="num">02</span>
+            <span class="icon"><i class="fas fa-house" aria-hidden="true"></i></span>
+            <h3>Dog Sitting</h3>
+            <p>Reliable, loving care in the comfort of your home or ours. Overnight stays available.</p>
+            <button class="more" type="button" data-book="Dog Sitting">From <span>€25</span> · Book <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+          <article class="service-item reveal">
+            <span class="num">03</span>
+            <span class="icon"><i class="fas fa-scissors" aria-hidden="true"></i></span>
+            <h3>Grooming</h3>
+            <p>Baths, brushing, nail trims and stylish cuts. Mobile grooming available, we come to you.</p>
+            <button class="more" type="button" data-book="Grooming">From <span>€30</span> · Book <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= How it works ================= -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Booking takes <em>a minute.</em></h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><h3>Send a request</h3><p>Choose a service, date and time, and tell us a little about your dog.</p></li>
+          <li class="reveal"><h3>Rachael confirms</h3><p>She'll get back to you to confirm availability and details like keys or feeding.</p></li>
+          <li class="reveal"><h3>Relax</h3><p>Your dog gets the attention they deserve, and you get photo updates along the way.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Pricing ================= -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple, transparent <em>pricing.</em></h2>
+          <p>No sign-up fees and no surprises. Pick what suits you and your pup.</p>
+        </div>
+        <div class="pricing-table">
+          <article class="pricing-card reveal">
+            <span class="service-icon"><i class="fas fa-dog" aria-hidden="true"></i></span>
+            <h3>Dog Walking</h3>
+            <div class="price-main">€15 <small>/ 30 minutes</small></div>
+            <ul class="pricing-options">
+              <li class="pricing-row"><span class="duration">30 minutes</span><span class="price-small">€15</span></li>
+              <li class="pricing-row"><span class="duration">60 minutes</span><span class="price-small">€25</span></li>
+              <li class="pricing-row"><span class="duration">Weekly package (5 walks) <span class="popular-tag">Save €10</span></span><span class="price-small">€65</span></li>
+            </ul>
+            <p class="value-highlight"><i class="fas fa-check" aria-hidden="true"></i>GPS tracking and photo updates on every walk</p>
+            <button class="btn btn-outline btn-block cta-button" type="button">Book Now <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+
+          <article class="pricing-card featured reveal">
+            <span class="ribbon">Most popular</span>
+            <span class="service-icon"><i class="fas fa-house" aria-hidden="true"></i></span>
+            <h3>Dog Sitting</h3>
+            <div class="price-main">€40 <small>/ day</small></div>
+            <ul class="pricing-options">
+              <li class="pricing-row"><span class="duration">Day visit (4 hours)</span><span class="price-small">€25</span></li>
+              <li class="pricing-row"><span class="duration">Overnight (24 hours)</span><span class="price-small">€40</span></li>
+              <li class="pricing-row"><span class="duration">Weekend package</span><span class="price-small">€110</span></li>
+            </ul>
+            <p class="value-highlight"><i class="fas fa-check" aria-hidden="true"></i>Includes feeding, walks, playtime &amp; updates</p>
+            <button class="btn btn-primary btn-block cta-button" type="button">Reserve Now <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+
+          <article class="pricing-card reveal">
+            <span class="service-icon"><i class="fas fa-scissors" aria-hidden="true"></i></span>
+            <h3>Grooming</h3>
+            <div class="price-main">€50 <small>/ full service</small></div>
+            <ul class="pricing-options">
+              <li class="pricing-row"><span class="duration">Basic wash &amp; dry</span><span class="price-small">€30</span></li>
+              <li class="pricing-row"><span class="duration">Full grooming service</span><span class="price-small">€50</span></li>
+              <li class="pricing-row"><span class="duration">Premium + nail care</span><span class="price-small">€65</span></li>
+            </ul>
+            <p class="value-highlight"><i class="fas fa-check" aria-hidden="true"></i>Mobile service available (+€10)</p>
+            <button class="btn btn-outline btn-block cta-button" type="button">Schedule <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </article>
+        </div>
+        <p class="pricing-note reveal">Not sure what you need? <button type="button" data-chat>Ask RuffBot</button></p>
+      </div>
+    </section>
+
+    <!-- ================= Reviews ================= -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kind words</p>
+          <h2 id="reviews-title">What dog owners <em>say.</em></h2>
+          <span class="sample-note"><i class="fas fa-circle-info" aria-hidden="true"></i>Sample testimonials for this demo</span>
+        </div>
+        <div class="reviews-grid">
+          <figure class="review reveal">
+            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Rachael took care of Max like her own pup. The updates and photos she sent gave me such peace of mind!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">S</span><div>Sarah M.<span>Dog sitting</span></div></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>Reliable, loving and affordable. Bella absolutely loves her daily walks with Rachael!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">J</span><div>James K.<span>Dog walking</span></div></figcaption>
+          </figure>
+          <figure class="review reveal">
+            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>RuffBot even helped me book last minute when I had an emergency. Amazing customer service!</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">P</span><div>Priya S.<span>Dog walking</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Gallery ================= -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Gallery</p>
+          <h2 id="gallery-title">Happy paws, <em>happy moments.</em></h2>
+        </div>
+      </div>
+      <div class="gallery-viewport">
+        <div class="gallery-track">
+          <img src="dog1.jpeg" alt="Happy dog playing" loading="lazy">
+          <img src="dog2.jpeg" alt="Dog being groomed" loading="lazy">
+          <img src="dog3.jpeg" alt="Dog on a walk" loading="lazy">
+          <img src="dog4.jpeg" alt="Dog sitting patiently" loading="lazy">
+          <img src="dog5.jpeg" alt="Puppy sleeping" loading="lazy">
+          <img src="dog1.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <img src="dog2.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <img src="dog3.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <img src="dog4.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <img src="dog5.jpeg" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2 id="contact-title">Ready to give your dog <em>the best care?</em></h2>
+            <p>Send a booking request in a minute, or reach out with any questions. Rachael will get back to you personally.</p>
+            <button class="btn btn-primary" id="contactBookBtn" type="button">Book a Service <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+          <ul class="contact-info">
+            <li><a href="mailto:info@rachaeldogs.com"><i class="fas fa-envelope" aria-hidden="true"></i>info@rachaeldogs.com</a></li>
+            <li><span><i class="fas fa-location-dot" aria-hidden="true"></i>Dublin, Ireland</span></li>
+            <li><span><i class="fas fa-clock" aria-hidden="true"></i>Available 7 days a week</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div>
+          <a class="logo" href="#home"><span class="logo-mark"><i class="fas fa-paw" aria-hidden="true"></i></span>Rachael's Dogs</a>
+          <p>Dog walking, sitting and grooming in Dublin, with photo updates after every visit.</p>
+        </div>
+        <ul class="foot-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span id="year">2025</span> Rachael's Dogs. All rights reserved.</span>
+        <span class="credit">Website by <a href="https://www.linkedin.com/in/someshgowda3" target="_blank" rel="noopener">Somesh Gowda</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= Booking modal ================= -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close booking form">×</button>
+      <p class="eyebrow">Rachael's Dogs</p>
+      <h3 id="modal-title">Book a Service</h3>
+      <p id="modal-desc" class="sr-only">Fill out this form to request a dog walking, sitting or grooming booking</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="row2">
+          <div>
+            <input type="text" id="ownerName" placeholder="Your name" required aria-label="Your name" autocomplete="name"/>
+            <div class="error-message" id="ownerNameError">Please enter your name</div>
+          </div>
+          <div>
+            <input type="text" id="dogName" placeholder="Dog's name" required aria-label="Dog's name"/>
+            <div class="error-message" id="dogNameError">Please enter your dog's name</div>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <input type="email" id="ownerEmail" placeholder="Email" required aria-label="Your email" autocomplete="email"/>
+            <div class="error-message" id="ownerEmailError">Please enter your email</div>
+          </div>
+          <div>
+            <input type="tel" id="ownerPhone" placeholder="Phone (optional)" aria-label="Phone number (optional)" autocomplete="tel"/>
+          </div>
+        </div>
+
+        <select id="serviceType" required aria-label="Service type">
+          <option value="" selected disabled hidden>Select a service</option>
+          <option value="Dog Walking">Dog Walking</option>
+          <option value="Dog Sitting">Dog Sitting</option>
+          <option value="Grooming">Grooming</option>
+        </select>
+        <div class="error-message" id="serviceTypeError">Please select a service</div>
+
+        <select id="serviceOption" aria-label="Service option" hidden></select>
+        <label class="check-label" id="mobileRow" hidden><input type="checkbox" id="mobileGrooming"/> Mobile grooming, we come to you (+€10)</label>
+
+        <input type="datetime-local" id="dateTime" required aria-label="Preferred date and time"/>
+        <div class="error-message" id="dateTimeError">Please select a date and time</div>
+
+        <textarea id="notes" placeholder="Anything we should know? Breed, temperament, feeding, keys…" rows="3" aria-label="Additional notes"></textarea>
+
+        <div class="price-estimate" aria-live="polite"><span>Estimated price</span><strong id="priceEstimate">—</strong></div>
+        <p class="form-note">No payment now. Rachael confirms availability first.</p>
+        <button type="submit" id="submitBtn">Review Booking <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+      </form>
+
+      <div class="booking-confirm" id="bookingConfirm" hidden>
+        <p class="lead">Check your details, then send the request to Rachael. She'll confirm availability before anything is booked.</p>
+        <dl class="booking-summary" id="bookingSummary"></dl>
+        <div class="actions">
+          <a class="modal-btn" id="sendBookingEmail" href="#"><i class="fas fa-paper-plane" aria-hidden="true"></i> Send Request by Email</a>
+          <button type="button" class="modal-btn secondary" id="editBookingBtn">Edit Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RuffBot ================= -->
+  <button class="chat-fab" id="chatFab" type="button" data-chat aria-label="Chat with RuffBot">
+    <span class="dot"><i class="fas fa-paw" aria-hidden="true"></i></span><span class="label">Ask RuffBot</span>
+  </button>
+  <div class="chatbot" id="chatBot" role="dialog" aria-labelledby="chat-title" aria-hidden="true">
+    <div class="chatbot-header">
+      <h4 id="chat-title"><span class="bot-av"><i class="fas fa-paw" aria-hidden="true"></i></span><span>RuffBot<small>Automated helper · instant answers</small></span></h4>
+      <button class="close-btn" id="closeChatBtn" type="button" aria-label="Close chat">×</button>
+    </div>
+    <div class="messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages">
+      <div class="message bot"><strong>RuffBot:</strong> Hi! I'm RuffBot 🐶 Ask me about prices or services, or I can help you book.</div>
+    </div>
+    <div class="typing-indicator" id="typingIndicator"><span></span><span></span><span></span></div>
+    <div class="chat-quick" id="chatQuick"></div>
+    <div class="chat-input-container">
+      <input type="text" id="chatInput" placeholder="Ask about prices, walks, grooming…" aria-label="Type your message to RuffBot" maxlength="300"/>
+    </div>
+  </div>
+
+  <div class="success-animation" id="successAnimation" role="status">
+    <i class="fas fa-circle-check" aria-hidden="true"></i>
+    <span id="successText">Request ready, just hit send in your email app!</span>
+  </div>
+
+  <script>
+(() => {
+  "use strict";
+
+  /* ---------------------------------------------------------
+     Business details and prices in one place. The booking
+     form and RuffBot both read from here, so they always
+     match the pricing section.
+     --------------------------------------------------------- */
+  const CONFIG = {
+    email: "info@rachaeldogs.com", // replace with Rachael's real address before going live
+    area: "Dublin, Ireland",
+  };
+
+  const SERVICES = {
+    "Dog Walking": { options: [["30 minutes", 15], ["60 minutes", 25], ["Weekly package (5 walks)", 65]] },
+    "Dog Sitting": { options: [["Day visit (4 hours)", 25], ["Overnight (24 hours)", 40], ["Weekend package", 110]] },
+    "Grooming": { options: [["Basic wash & dry", 30], ["Full grooming service", 50], ["Premium + nail care", 65]], mobile: 10 },
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const eur = (n) => `€${n}`;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lastFocus = null;
+  let lastBooking = null;
+
+  /* ---------- Footer year ---------- */
+  $("year").textContent = new Date().getFullYear();
+
+  /* ---------- Background video ----------
+     The original only listened for an error on the <video>
+     element, which never fires when a <source> fails, so the
+     "Loading video..." spinner could stay on screen forever. */
+  (function setupVideo() {
+    const video = $("heroVideo");
+    const loading = $("videoLoading");
+    if (!video) return;
+    const hide = () => { if (loading) loading.style.display = "none"; };
+    ["canplay", "playing", "loadeddata"].forEach((ev) => video.addEventListener(ev, hide));
+    const fail = () => { hide(); video.style.display = "none"; };
+    video.addEventListener("error", fail);
+    const sources = video.querySelectorAll("source");
+    if (sources.length) sources[sources.length - 1].addEventListener("error", fail);
+    if (video.readyState >= 2) hide();
+    setTimeout(hide, 6000);
+    if (reduceMotion) video.pause();
+  })();
+
+  /* ---------- Header scroll effect ---------- */
+  const header = $("header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  const nav = $("nav");
+  const menuBtn = document.querySelector(".mobile-menu");
+  function setMenu(open) {
+    nav.classList.toggle("active", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("active")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); }); // close after choosing a link
+
+  /* ---------- Booking modal ---------- */
+  const overlay = $("modalOverlay");
+  const form = $("bookingForm");
+  const confirmBox = $("bookingConfirm");
+  const title = $("modal-title");
+
+  // Earliest bookable time is now (local time)
+  const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+
+  function openModal(service) {
+    lastFocus = document.activeElement;
+    form.hidden = false;
+    confirmBox.hidden = true;
+    title.textContent = "Book a Service";
+    $("dateTime").min = nowLocal();
+    if (service && SERVICES[service]) {
+      $("serviceType").value = service; // the original set "walking", which didn't match any option
+      showError("serviceType", "");
+    }
+    syncOptions();
+    overlay.classList.add("active");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("ownerName").focus(), 100);
+  }
+
+  function closeModal() {
+    overlay.classList.remove("active");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); }); // click outside closes
+  $("closeModalBtn").addEventListener("click", closeModal);
+
+  // Keep keyboard focus inside the open modal
+  overlay.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const focusable = [...overlay.querySelectorAll("button, [href], input, select, textarea")].filter((n) => !n.disabled && n.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // One Escape handler (the original removed it whenever either the modal or the chat closed)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (overlay.classList.contains("active")) closeModal();
+    else if ($("chatBot").classList.contains("active")) closeChat();
+    else if (nav.classList.contains("active")) { setMenu(false); menuBtn.focus(); }
+  });
+
+  /* ---------- Service options and price estimate ---------- */
+  function syncOptions() {
+    const service = SERVICES[$("serviceType").value];
+    const select = $("serviceOption");
+    if (!service) {
+      select.hidden = true;
+      $("mobileRow").hidden = true;
+      updateEstimate();
+      return;
+    }
+    const previous = select.value;
+    select.replaceChildren(...service.options.map(([label, price]) => new Option(`${label} (${eur(price)})`, label)));
+    if (service.options.some(([label]) => label === previous)) select.value = previous;
+    select.hidden = false;
+    $("mobileRow").hidden = !service.mobile;
+    if (!service.mobile) $("mobileGrooming").checked = false;
+    updateEstimate();
+  }
+
+  function estimate() {
+    const name = $("serviceType").value;
+    const service = SERVICES[name];
+    if (!service) return null;
+    const [option, price] = service.options.find(([label]) => label === $("serviceOption").value) || service.options[0];
+    const mobile = service.mobile && $("mobileGrooming").checked ? service.mobile : 0;
+    return { service: name, option, mobile: mobile > 0, total: price + mobile };
+  }
+
+  function updateEstimate() {
+    const est = estimate();
+    $("priceEstimate").textContent = est ? eur(est.total) : "—";
+  }
+
+  $("serviceType").addEventListener("change", () => { syncOptions(); validate("serviceType"); });
+  $("serviceOption").addEventListener("change", updateEstimate);
+  $("mobileGrooming").addEventListener("change", updateEstimate);
+
+  /* ---------- Validation ---------- */
+  const RULES = {
+    ownerName: (v) => (v ? "" : "Please enter your name"),
+    dogName: (v) => (v ? "" : "Please enter your dog's name"),
+    ownerEmail: (v) => (!v ? "Please enter your email so Rachael can reply" : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Please enter a valid email address"),
+    serviceType: (v) => (v ? "" : "Please select a service"),
+    dateTime: (v) => (!v ? "Please select a date and time" : new Date(v) <= new Date() ? "Please select a future date and time" : ""),
+  };
+
+  function showError(id, message) {
+    const field = $(id), error = $(`${id}Error`);
+    error.textContent = message;
+    error.style.display = message ? "block" : "none";
+    field.style.borderColor = message ? "var(--error-color)" : "";
+    if (message) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
+    return !message;
+  }
+  const validate = (id) => showError(id, RULES[id]($(id).value.trim()));
+
+  Object.keys(RULES).forEach((id) => {
+    $(id).addEventListener("input", () => { if ($(id).getAttribute("aria-invalid")) validate(id); });
+    $(id).addEventListener("blur", () => { if ($(id).value) validate(id); });
+  });
+
+  /* ---------- Submit: review step, then send by email ----------
+     The original only saved bookings in the visitor's own
+     browser, so Rachael never received them. */
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const order = ["ownerName", "dogName", "ownerEmail", "serviceType", "dateTime"];
+    const results = order.map(validate);
+    const firstInvalid = order[results.indexOf(false)];
+    if (firstInvalid) { $(firstInvalid).focus(); return; }
+
+    const est = estimate();
+    const when = new Date($("dateTime").value);
+    lastBooking = {
+      Service: `${est.service}: ${est.option}${est.mobile ? " (mobile)" : ""}`,
+      When: when.toLocaleString("en-IE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }),
+      Dog: $("dogName").value.trim(),
+      Owner: $("ownerName").value.trim(),
+      Email: $("ownerEmail").value.trim(),
+      Phone: $("ownerPhone").value.trim() || "Not given",
+      Notes: $("notes").value.trim() || "None",
+      Estimate: eur(est.total),
+    };
+
+    $("bookingSummary").replaceChildren(...Object.entries(lastBooking).flatMap(([k, v]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      return [dt, dd];
+    }));
+
+    const body = `Hi Rachael,\n\nI'd like to request a booking:\n\n${Object.entries(lastBooking).map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nThanks!`;
+    $("sendBookingEmail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Booking request: ${lastBooking.Dog}, ${est.service}`)}&body=${encodeURIComponent(body)}`;
+
+    form.hidden = true;
+    confirmBox.hidden = false;
+    title.textContent = "Review Your Request";
+    $("sendBookingEmail").focus();
+  });
+
+  $("editBookingBtn").addEventListener("click", () => {
+    confirmBox.hidden = true;
+    form.hidden = false;
+    title.textContent = "Book a Service";
+    $("ownerName").focus();
+  });
+
+  $("sendBookingEmail").addEventListener("click", () => {
+    const booking = lastBooking;
+    try {
+      const history = JSON.parse(localStorage.getItem("bookingHistory") || "[]");
+      history.push({ ...booking, timestamp: new Date().toISOString() });
+      localStorage.setItem("bookingHistory", JSON.stringify(history));
+    } catch { /* storage unavailable: the email still goes */ }
+    setTimeout(() => {
+      closeModal();
+      form.reset();
+      syncOptions();
+      showSuccess();
+      addBotMessage(`Your request for ${booking.Dog} is ready to send. Rachael will confirm soon! 🐕`);
+    }, 300);
+  });
+
+  function showSuccess() {
+    const el = $("successAnimation");
+    el.style.display = "flex";
+    setTimeout(() => { el.style.display = "none"; }, 3500);
+  }
+
+  /* ---------- Buttons that open the booking form ---------- */
+  ["bookServiceBtn", "contactBookBtn"].forEach((id) => $(id).addEventListener("click", () => openModal()));
+  document.querySelectorAll(".pricing-card").forEach((card) => {
+    const name = card.querySelector("h3").textContent.trim();
+    card.querySelector(".cta-button").addEventListener("click", (e) => { e.preventDefault(); openModal(name); });
+  });
+
+  /* ---------- RuffBot ----------
+     Matches whole words (the original matched "hi" inside
+     "this" and "sit" inside "website") and answers prices from
+     the same data as the pricing section (the original said
+     prices were a "custom quote"). */
+  const chat = $("chatBot");
+  const log = $("chatMessages");
+  const priceLine = (name) => SERVICES[name].options.map(([label, price]) => `${label} ${eur(price)}`).join(", ");
+
+  const INTENTS = [
+    [/\b(emergenc\w*|urgent|asap|last[- ]minute)\b/, () => ({ text: `For urgent requests, please email Rachael directly at ${CONFIG.email} and she'll do her best to help! 🚨` })],
+    [/\b(walk\w*)\b/, () => ({ text: `Walks are tailored to your dog's energy, with GPS tracking and photo updates. Prices: ${priceLine("Dog Walking")}. 🐕`, action: { label: "Book a walk", service: "Dog Walking" } })],
+    [/\b(sit|sitting|sitter|mind\w*|overnight|holiday|board\w*)\b/, () => ({ text: `Dog sitting includes feeding, walks, playtime and updates, at your home or ours. Prices: ${priceLine("Dog Sitting")}. 🏠`, action: { label: "Book dog sitting", service: "Dog Sitting" } })],
+    [/\b(groom\w*|bath\w*|wash\w*|nails?|haircut|trim\w*)\b/, () => ({ text: `Grooming covers baths, brushing, nail trims and cuts. Prices: ${priceLine("Grooming")}. Mobile grooming is +€10. ✨`, action: { label: "Book grooming", service: "Grooming" } })],
+    [/\b(price\w*|cost\w*|how much|rates?|fees?|charge\w*)\b|€/, () => ({ text: "Dog walking from €15, dog sitting from €25 and grooming from €30. Ask me about any service for the full price list! 💰" })],
+    [/\b(book\w*|appointment|schedul\w*|reserv\w*)\b/, () => ({ text: "Happy to help you book! 📅 Fill in the short form and Rachael will confirm availability.", action: { label: "Open booking form" } })],
+    [/\b(where|area|areas|location|located|dublin)\b/, () => ({ text: `Rachael is based in ${CONFIG.area}. Mention your area when you book and she'll confirm she can cover it. 📍` })],
+    [/\b(when|hours?|open|weekends?|days?)\b/, () => ({ text: "We're available 7 days a week with flexible scheduling! 🗓️" })],
+    [/\b(photos?|pictures?|updates?|gps|track\w*)\b/, () => ({ text: "You'll get photo updates after every visit, and walks include GPS tracking. 📸" })],
+    [/\b(contact|email|phone|call|reach)\b/, () => ({ text: `You can email Rachael at ${CONFIG.email}. ✉️` })],
+    [/\b(thanks?|thank you|cheers)\b/, () => ({ text: "You're very welcome! Woof woof! 🐾" })],
+    [/\b(hi|hello|hey|hiya)\b/, () => ({ text: "Hello! Welcome to Rachael's Dogs! How can I help you and your furry friend today? 👋" })],
+  ];
+
+  function botReply(message) {
+    const lower = message.toLowerCase();
+    const match = INTENTS.find(([re]) => re.test(lower));
+    return match ? match[1]() : { text: "I'm a simple helper bot, so I may not understand everything. Try asking about prices, walking, sitting, grooming or booking! 🐾" };
+  }
+
+  function addMessage(from, text, action) {
+    const el = document.createElement("div");
+    el.className = `message ${from === "You" ? "user" : "bot"}`;
+    const who = document.createElement("strong");
+    who.textContent = `${from}:`;
+    el.append(who, ` ${text}`); // text nodes only, so nothing typed can run as code
+    if (action) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chat-action";
+      btn.textContent = action.label;
+      btn.addEventListener("click", () => { closeChat(false); openModal(action.service); });
+      el.append(document.createElement("br"), btn);
+    }
+    log.append(el);
+    log.scrollTop = log.scrollHeight;
+  }
+  const addBotMessage = (text, action) => addMessage("RuffBot", text, action);
+
+  function send(text) {
+    const msg = text.trim();
+    if (!msg) return;
+    addMessage("You", msg);
+    const typing = $("typingIndicator");
+    typing.style.display = "flex";
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => {
+      typing.style.display = "none";
+      const r = botReply(msg);
+      addBotMessage(r.text, r.action);
+    }, reduceMotion ? 150 : 700 + Math.random() * 600);
+  }
+
+  function openChat() {
+    chat.classList.add("active");
+    chat.setAttribute("aria-hidden", "false");
+    $("chatFab").classList.add("hide");
+    setTimeout(() => $("chatInput").focus(), 100);
+    log.scrollTop = log.scrollHeight;
+  }
+  // The conversation is kept while the page is open (the original wiped it on every open)
+  function closeChat(returnFocus = true) {
+    chat.classList.remove("active");
+    chat.setAttribute("aria-hidden", "true");
+    $("chatFab").classList.remove("hide");
+    if (returnFocus) $("chatFab").focus();
+  }
+
+  $("chatRuffBotBtn").addEventListener("click", () => (chat.classList.contains("active") ? closeChat() : openChat()));
+  $("closeChatBtn").addEventListener("click", () => closeChat());
+  $("chatInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { send(e.target.value); e.target.value = ""; }
+  });
+
+  ["Prices", "Dog walking", "Dog sitting", "Grooming", "Book a service"].forEach((q) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = q;
+    b.addEventListener("click", () => send(q));
+    $("chatQuick").append(b);
+  });
+  /* ---------- Extra entry points ---------- */
+  document.addEventListener("click", (e) => {
+    const book = e.target.closest("[data-book]");
+    if (book) { e.preventDefault(); setMenu(false); openModal(book.dataset.book || null); return; }
+    const chatBtn = e.target.closest("[data-chat]");
+    if (chatBtn) { e.preventDefault(); openChat(); }
+  });
+
+  /* ---------- Premium touches ---------- */
+  // Fade sections in as they scroll into view
+  const revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) revealEls.forEach((n) => n.classList.add("in"));
+  else {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach((n) => {
+      const siblings = [...n.parentElement.children].filter((c) => c.classList.contains("reveal"));
+      n.style.transitionDelay = `${Math.min(siblings.indexOf(n), 4) * 90}ms`;
+      io.observe(n);
+    });
+  }
+
+  // Underline the nav link for the section in view
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${en.target.id}`));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach((a) => { const sec = document.querySelector(a.getAttribute("href")); if (sec) spy.observe(sec); });
+  }
+
+  // Soft red glow that follows the cursor on service cards
+  document.querySelectorAll(".service-item").forEach((card) => card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
+})();
+</script>
+</body>
+</html>
